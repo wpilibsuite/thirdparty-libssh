@@ -6,7 +6,7 @@ plugins {
 }
 
 // Project Version
-ext.pub_version = "2027-1.11.1-1"
+ext.pub_version = "2027-1.11.1-2"
 
 static def get_platform() {
   def platform
