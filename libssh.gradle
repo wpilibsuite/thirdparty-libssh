@@ -29,7 +29,7 @@ types.each { type ->
     } else if (project.platform == "linux-arm64") {
       args "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
       if (project.hasProperty('forcecrossbuild')) {
-        args "-DCMAKE_TOOLCHAIN_FILE=$rootDir/linux-arm64.cmake", "-DOPENSSL_CRYPTO_LIBRARY=${project.openssl_install}/${type.toLowerCase()}/lib/libcrypto.a", "-DOPENSSL_INCLUDE_DIR=${project.openssl_install}/${type.toLowerCase()}/include"
+        args "-DCMAKE_TOOLCHAIN_FILE=/usr/local/toolchain-config.cmake", "-DOPENSSL_CRYPTO_LIBRARY=${project.openssl_install}/${type.toLowerCase()}/lib/libcrypto.a", "-DOPENSSL_INCLUDE_DIR=${project.openssl_install}/${type.toLowerCase()}/include"
       }
     } else if (project.platform == "windows-arm64") {
       args "-DOPENSSL_NO_ASM=ON"
