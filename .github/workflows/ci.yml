@@ -25,16 +25,25 @@ jobs:
   build-linux-arm64:
     name: "Build - Linux Arm64"
     runs-on: ubuntu-latest
-    container: wpilib/aarch64-cross-ubuntu:2027-bookworm-24.04
+    container: wpilib/aarch64-cross-debian:trixie
     steps:
       - uses: actions/checkout@v6
         with:
           submodules: true
 
-      - run: sudo apt update && sudo apt install ninja-build
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
 
       - name: Build
         run: ./gradlew build -Pforcecrossbuild=linux-arm64
+
+      - name: Check Linux Arm64 archive linkage
+        run: |
+          version=$(cat build/allOutputs/version.txt)
+          for config in debug release; do
+            aarch64-trixie-linux-gnu-gcc -shared -Wl,-z,defs \
+              -Wl,--whole-archive "build/linux/arm64/libssh2/$config/lib/libssh$version.a" \
+              -Wl,--no-whole-archive -pthread -ldl -o build/check-$config.so
+          done
 
       - uses: actions/upload-artifact@v7
         with:

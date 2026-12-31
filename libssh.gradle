@@ -18,7 +18,7 @@ types.each { type ->
     // LibSSH is configured with CMake. We want to build static libraries. Also set
     // the archive to be stored in build/lib instead of build/src (the default).
     executable "cmake"
-    args "$libssh_dir", "-G", "Ninja"
+    args "$libssh_dir", "-G", "Ninja", "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
 
     if (project.platform == "osx-arm64") {
       args "-DCMAKE_OSX_ARCHITECTURES=arm64", "-DCMAKE_OSX_DEPLOYMENT_TARGET=\"11.0\""
