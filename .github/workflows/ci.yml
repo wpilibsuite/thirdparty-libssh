@@ -36,6 +36,15 @@ jobs:
       - name: Build
         run: ./gradlew build -Pforcecrossbuild=linux-arm64
 
+      - name: Check Linux Arm64 archive linkage
+        run: |
+          version=$(cat build/allOutputs/version.txt)
+          for config in debug release; do
+            aarch64-bookworm-linux-gnu-gcc -shared -Wl,-z,defs \
+              -Wl,--whole-archive "build/linux/arm64/libssh2/$config/lib/libssh$version.a" \
+              -Wl,--no-whole-archive -pthread -ldl -o build/check-$config.so
+          done
+
       - uses: actions/upload-artifact@v7
         with:
           name: Linux Arm64

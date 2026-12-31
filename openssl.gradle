@@ -27,7 +27,7 @@ types.each { type ->
       environment "ARCHFLAGS", "-arch x86_64"
     } else if (project.platform == "linux-arm64") {
       if (project.hasProperty('forcecrossbuild')) {
-        args "-DCMAKE_TOOLCHAIN_FILE=/usr/local/toolchain-config.cmake"
+        args "-DCMAKE_TOOLCHAIN_FILE=$rootDir/linux-arm64.cmake"
       }
     } else if (project.platform == "windows-arm64") {
       args "-DOPENSSL_NO_ASM=ON"
