@@ -18,7 +18,7 @@ types.each { type ->
     // LibSSH is configured with CMake. We want to build static libraries. Also set
     // the archive to be stored in build/lib instead of build/src (the default).
     executable "cmake"
-    args "$libssh_dir", "-G", "Ninja"
+    args "$libssh_dir", "-G", "Ninja", "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
 
     if (project.platform == "osx-arm64") {
       args "-DCMAKE_OSX_ARCHITECTURES=arm64", "-DCMAKE_OSX_DEPLOYMENT_TARGET=\"11.0\""
@@ -27,7 +27,6 @@ types.each { type ->
       args "-DCMAKE_OSX_ARCHITECTURES=x86_64", "-DCMAKE_OSX_DEPLOYMENT_TARGET=\"11.0\""
       environment "ARCHFLAGS", "-arch x86_64"
     } else if (project.platform == "linux-arm64") {
-      args "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
       if (project.hasProperty('forcecrossbuild')) {
         args "-DCMAKE_TOOLCHAIN_FILE=/usr/local/toolchain-config.cmake", "-DOPENSSL_CRYPTO_LIBRARY=${project.openssl_install}/${type.toLowerCase()}/lib/libcrypto.a", "-DOPENSSL_INCLUDE_DIR=${project.openssl_install}/${type.toLowerCase()}/include"
       }
