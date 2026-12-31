@@ -1,6 +1,6 @@
 # thirdparty-libssh
 
-This repo contains the build tools to build [libssh](https://www.libssh2.org) with [aws-lc](https://github.com/aws/aws-lc) as the backend. aws-lc is built with CMake and everything disabled, leaving only the crypto library. libssh2 is built with CMake using the "OpenSSL" backend and manually specifying the aws-lc install path. The two libraries are then merged together to form one static library for distribution.
+This repository builds [libssh2](https://libssh2.org) with [AWS-LC](https://github.com/aws/aws-lc) through libssh2's OpenSSL backend. The `org.wpilib.thirdparty:libssh` package includes the libssh2 headers and a single static library that combines libssh2 and AWS-LC's crypto library.
 
 ### Building Instructions
 
